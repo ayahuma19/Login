@@ -1,0 +1,246 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Login.master.cs" Inherits="Login.Mantenimiento.Login" %>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Login - ghostlamp</title>
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+
+    <link href="img/favicon.png" rel="icon">
+    <link href="img/apple-touch-icon.png" rel="apple-touch-icon">
+
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="vendor/aos/aos.css" rel="stylesheet">
+    <link href="vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <link href="vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+    <link href="css/main.css" rel="stylesheet">
+
+    <style>
+        /* 1. Fondo claro y centrado */
+        body {
+            background-color: #f7f9fd; /* Color de fondo claro de la imagen */
+            padding: 0;
+            margin: 0;
+        }
+
+        .login-container {
+            /* Centrar la caja de login en la página y hacerla de altura completa */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-card {
+            /* Estilos para la caja blanca principal (card) */
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            padding: 0; 
+            max-width: 1000px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* 2. Sección de Ilustración (Columna Izquierda) */
+        .illustration-section {
+            padding: 40px; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f7ff; /* Fondo azul claro del área de ilustración */
+            border-top-left-radius: 15px;
+            border-bottom-left-radius: 15px;
+        }
+
+        /* 3. Sección del Formulario (Columna Derecha) */
+        .login-form-section {
+            padding: 40px; 
+        }
+
+        /* 4. Estilos de Logo 'ghostlamp' */
+        .logo-login {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        .logo-login .icon {
+            color: #5d9cec; /* Azul del logo */
+            font-size: 28px;
+            margin-right: 5px;
+        }
+        .logo-login .text {
+            font-size: 20px;
+            font-weight: 700;
+            color: #444444; 
+        }
+
+        /* 5. Inputs con Iconos (Como en la imagen) */
+        .input-group-custom {
+            border: 1px solid #ced4da;
+            border-radius: .25rem;
+            padding: .375rem .75rem;
+            display: flex;
+            align-items: center;
+        }
+        .input-group-custom .form-control {
+            border: none;
+            box-shadow: none;
+            padding: 0;
+            margin-left: 10px;
+        }
+        .input-group-custom .bi {
+            color: #adb5bd; /* Color de los iconos */
+        }
+        .input-group-custom .valid-icon {
+            color: #28a745; /* Checkmark verde */
+            margin-left: auto;
+        }
+        
+        /* 6. Botón de Login */
+        .btn-login {
+            background-color: #5d9cec; /* Azul principal */
+            border: none;
+            padding: 10px 25px;
+            font-weight: 500;
+            border-radius: 5px;
+        }
+
+        /* 7. Iconos Sociales */
+        .social-icon-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .social-icon {
+            border: 1px solid #ddd;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 5px;
+            font-size: 18px;
+        }
+        .social-icon.google { color: #db4437; }
+        .social-icon.facebook { color: #4267B2; }
+        .social-icon.twitter { color: #1DA1F2; }
+
+        /* 8. Ajuste Responsivo: Ocultar ilustración en pantallas pequeñas */
+        @media (max-width: 991.98px) {
+            .illustration-section {
+                display: none; 
+            }
+            .login-card {
+                max-width: 500px;
+            }
+        }
+    </style>
+
+    <asp:ContentPlaceHolder ID="cph_cabecera" runat="server"></asp:ContentPlaceHolder>
+</head>
+
+<body class="index-page">
+
+    <main class="main">
+        <form id="form1" runat="server">
+            
+            <div class="login-container">
+                <div class="login-card row g-0">
+                    
+                    <div class="col-lg-6 illustration-section d-none d-lg-flex">
+                        <div style="width: 100%; text-align: center;">
+                            <img src="https://via.placeholder.com/400x350/f0f7ff/5d9cec?text=Ilustracion+Login" alt="Ilustracion de Bienvenida" class="img-fluid">
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 login-form-section">
+
+                        <div class="logo-login">
+                            <i class="bi bi-diamond-fill icon"></i>
+                            <span class="text">ghostlamp</span>
+                        </div>
+
+                        <h2 class="mb-2">Welcome Back :)</h2>
+                        <p class="text-muted mb-4" style="font-size: 0.9rem;">
+                            To keep connected with us please login with your personal information by email address and password 
+                            <span style="color: #ffc107;" title="Alerta de Seguridad">&#9888;</span>
+                        </p>
+
+                        <asp:ContentPlaceHolder ID="cph_login_body" runat="server">
+                            
+                            <div class="mt-4">
+                                <label class="form-label" for="txtEmail">Email Address</label>
+                                <div class="mb-3 input-group-custom">
+                                    <i class="bi bi-envelope"></i>
+                                    <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control" placeholder="Justin@ghostlamp.io"></asp:TextBox>
+                                    <i class="bi bi-check-circle-fill valid-icon"></i>
+                                </div>
+                                
+                                <label class="form-label" for="txtPassword">Password</label>
+                                <div class="mb-3 input-group-custom">
+                                    <i class="bi bi-lock"></i>
+                                    <asp:TextBox ID="txtPassword" runat="server" TextMode="Password" CssClass="form-control" placeholder="********"></asp:TextBox>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <div class="form-check">
+                                        <asp:CheckBox ID="chkRememberMe" runat="server" CssClass="form-check-input" />
+                                        <label class="form-check-label" for="<%= chkRememberMe.ClientID %>">
+                                            Remember Me
+                                        </label>
+                                    </div>
+                                    <a href="#" class="small text-decoration-none">Forget Password?</a>
+                                </div>
+                                
+                                <div class="d-flex align-items-center">
+                                    <asp:Button ID="btnLogin" runat="server" Text="Login Now" CssClass="btn btn-primary btn-login me-3" />
+                                    <a href="#" class="text-decoration-none">Create Account</a>
+                                </div>
+
+                                <p class="text-center mt-4 mb-3 text-muted">Or you can join with</p>
+                                
+                                <div class="social-icon-wrapper">
+                                    <a href="#" class="social-icon google"><i class="bi bi-google"></i></a>
+                                    <a href="#" class="social-icon facebook"><i class="bi bi-facebook"></i></a>
+                                    <a href="#" class="social-icon twitter"><i class="bi bi-twitter-x"></i></a>
+                                </div>
+                            </div>
+                            </asp:ContentPlaceHolder>
+
+                    </div>
+                    
+                </div>
+            </div>
+
+        </form>
+    </main>
+
+    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="vendor/php-email-form/validate.js"></script>
+    <script src="vendor/aos/aos.js"></script>
+    <script src="vendor/glightbox/js/glightbox.min.js"></script>
+    <script src="vendor/purecounter/purecounter_vanilla.js"></script>
+    <script src="vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+    <script src="vendor/isotope-layout/isotope.pkgd.min.js"></script>
+    <script src="vendor/swiper/swiper-bundle.min.js"></script>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>
